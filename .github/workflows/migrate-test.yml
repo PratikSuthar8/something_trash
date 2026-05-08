@@ -1,0 +1,22 @@
+name: Database Migration Test
+on:
+  pull_request:
+    branches: [master, main]
+jobs:
+  migration-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: helixdev
+          POSTGRES_DB: innowebix
+        ports:
+          - 5432:5432
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version: '1.22'}
+      - run: go install -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate@latest
+      - run: migrate -path ./migrations -database "postgres://postgres:helixdev@localhost:5432/innowebix?sslmode=disable" up
+      - run: migrate -path ./migrations -database "postgres://postgres:helixdev@localhost:5432/innowebix?sslmode=disable" down

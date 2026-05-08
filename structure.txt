@@ -1,0 +1,151 @@
+.
+├── .env.entra.example
+├── .github
+│   └── workflows
+│       ├── ci.yml
+│       └── migrate-test.yml
+├── .gitignore
+├── .jwt_secret
+├── api
+│   ├── go
+│   │   └── hook
+│   │       ├── hook.pb.go
+│   │       └── hook_grpc.pb.go
+│   ├── proto
+│   │   └── hook.proto
+│   └── python
+│       └── hook
+│           ├── __init__.py
+│           └── api
+│               └── proto
+│                   ├── hook_pb2.py
+│                   └── hook_pb2_grpc.py
+├── cmd
+│   └── innowebix
+│       ├── main.go
+│       └── main.go.pre-entra
+├── config.yaml
+├── docker-compose.yml
+├── docs
+│   ├── BACKUP_DR.md
+│   ├── MULTI_NODE.md
+│   ├── SDK.md
+│   └── logicapps-connector.md
+├── go.mod
+├── go.sum
+├── innowebix
+├── internal
+│   ├── auth
+│   │   ├── abac.go
+│   │   ├── auth.go
+│   │   ├── entra.go
+│   │   └── strength.go
+│   ├── core
+│   │   ├── bank_import.go
+│   │   ├── bank_parsers.go
+│   │   ├── cache.go
+│   │   ├── cors.go
+│   │   ├── depthlimiter.go
+│   │   ├── engine.go
+│   │   ├── export.go
+│   │   ├── financial_reports.go
+│   │   ├── i18n.go
+│   │   ├── ical.go
+│   │   ├── introspect.go
+│   │   ├── loader.go
+│   │   ├── meta.go
+│   │   ├── metadata.go
+│   │   ├── metrics.go
+│   │   ├── migration.go
+│   │   ├── openapi.go
+│   │   ├── payment_export.go
+│   │   ├── payment_file.go
+│   │   ├── portal.go
+│   │   ├── ratelimiter.go
+│   │   ├── scheduler.go
+│   │   ├── server.go
+│   │   ├── tenant.go
+│   │   ├── trace.go
+│   │   └── user.go
+│   ├── event
+│   │   └── outbox.go
+│   ├── graphql
+│   │   ├── builder.go
+│   │   ├── builder.go.bak
+│   │   └── financial_reports.go
+│   └── worker
+│       └── client.go
+├── migrations
+│   ├── 001_core_metadata.sql
+│   ├── 001_initial_schema.down.sql
+│   ├── 001_initial_schema.up.sql
+│   ├── 003_hcm_foundation.down.sql
+│   └── 003_hcm_foundation.up.sql
+├── scripts
+│   └── test_backup.sh
+├── sdk
+│   └── python
+│       └── innowebix
+│           ├── __init__.py
+│           ├── context.py
+│           └── decorator.py
+├── structure.txt
+├── ui
+│   ├── .gitignore
+│   ├── README.md
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package.json
+│   ├── public
+│   │   ├── favicon.svg
+│   │   └── icons.svg
+│   ├── src
+│   │   ├── App.css
+│   │   ├── App.tsx
+│   │   ├── Dashboard.tsx
+│   │   ├── Dashboard.tsx.bak
+│   │   ├── assets
+│   │   │   ├── hero.png
+│   │   │   ├── react.svg
+│   │   │   └── vite.svg
+│   │   ├── components
+│   │   │   └── ui
+│   │   │       ├── Badge.tsx
+│   │   │       ├── Button.tsx
+│   │   │       ├── Card.tsx
+│   │   │       ├── Progress.tsx
+│   │   │       └── Table.tsx
+│   │   ├── context
+│   │   │   └── RoleContext.tsx
+│   │   ├── hooks
+│   │   │   └── useNotification.ts
+│   │   ├── index.css
+│   │   ├── lib
+│   │   │   └── api.ts
+│   │   ├── main.tsx
+│   │   ├── pages
+│   │   │   ├── CRMDashboard.tsx
+│   │   │   ├── FinanceDashboard.tsx
+│   │   │   ├── HCMDashboard.tsx
+│   │   │   ├── HCMDashboard.tsx.part
+│   │   │   ├── InventoryDashboard.tsx
+│   │   │   ├── Login.tsx
+│   │   │   ├── ProjectDashboard.tsx
+│   │   │   ├── SCMDashboard.tsx
+│   │   │   ├── TalentDashboard.tsx
+│   │   │   └── WarehouseDashboard.tsx
+│   │   └── store.ts
+│   ├── tsconfig.app.json
+│   ├── tsconfig.json
+│   ├── tsconfig.node.json
+│   └── vite.config.ts
+└── worker
+    ├── api
+    │   └── proto
+    │       ├── hook_pb2.py
+    │       └── hook_pb2_grpc.py
+    ├── hook_pb2.py
+    ├── hook_pb2_grpc.py
+    └── worker.py
+
+38 directories, 111 files

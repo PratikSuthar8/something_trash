@@ -1,0 +1,13 @@
+# InnoWebix Configuration
+database:
+  url: "postgres://postgres:helixdev@localhost:5432/innowebix?sslmode=disable"
+nats:
+  url: "nats://localhost:4222"
+minio:
+  endpoint: "localhost:9000"
+  access_key: "minioadmin"
+  secret_key: "minioadmin"
+  bucket: "innowebix-docs"
+jwt:
+  secret_env: "JWT_SECRET"
+  secret_file: ".jwt_secret"

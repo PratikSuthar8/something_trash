@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: helixdev
+          POSTGRES_DB: innowebix
+        ports:
+          - 5432:5432
+      nats:
+        image: nats:latest
+        ports:
+          - 4222:4222
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version: '1.22'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: go build ./...
+      - run: go vet ./...
+      - run: go test ./internal/... -race -count=1

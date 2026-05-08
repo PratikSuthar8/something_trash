@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package innowebix.hook;
+
+option go_package = "github.com/innowebix/innowebix/api/go/hook";
+
+service HookService {
+  rpc ExecuteBeforeSave (BeforeSaveRequest) returns (BeforeSaveResponse);
+}
+
+message BeforeSaveRequest {
+  string hook_name = 1;
+  string entity = 2;
+  bytes record_json = 3;
+  bytes context_json = 4;
+}
+
+message BeforeSaveResponse {
+  bool ok = 1;
+  repeated string errors = 2;
+  optional bytes modified_record = 3;
+}

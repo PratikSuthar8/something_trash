@@ -1,0 +1,3 @@
+// Inside HCMDashboard, after KPI cards, add:
+// <Card><CardHeader><CardTitle>Hiring Trend</CardTitle></CardHeader><CardContent><ResponsiveContainer width="100%" height={250}><LineChart data={monthlyHires}><XAxis dataKey="month" /><YAxis /><Tooltip /><Line type="monotone" dataKey="hires" stroke="#3b82f6" /></LineChart></ResponsiveContainer></CardContent></Card>
+// You would need to fetch monthly hire data.

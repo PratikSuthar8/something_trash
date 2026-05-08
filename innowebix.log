@@ -1,0 +1,14 @@
+nohup: ignoring input
+2026/05/08 04:12:13 ENTRA_CLIENT_ID not set. Entra ID authentication disabled.
+2026/05/08 04:12:13 Scheduler started (midnight trigger)
+2026/05/08 04:12:13 MinIO storage ready, bucket: innowebix-docs
+InnoWebix kernel listening on :8080
+  GET  /healthz
+  GET  /metrics
+  POST /auth/login
+  /api/introspect
+  /api/meta/{entity}
+  /graphql           (JWT required)
+  /export/{entity}   (JWT required)
+  /upload/document   (JWT required)
+2026/05/08 04:12:15 metadata version changed 0 -> 465, reloading...
